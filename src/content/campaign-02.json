@@ -1,0 +1,508 @@
+{
+  "campaignId": "campaign-02",
+  "version": 1,
+  "title": "Case 02 · Ghost in the Cache",
+  "subtitle": "Edge Redis Config Drift & PCAP Exfiltration",
+  "vfsSeed": {
+    "/": { "type": "dir", "perms": "0755", "owner": "root" },
+    "/home": { "type": "dir", "perms": "0755", "owner": "root" },
+    "/home/maren": { "type": "dir", "perms": "0755", "owner": "maren" },
+    "/home/maren/captures": { "type": "dir", "perms": "0755", "owner": "maren" },
+    "/etc": { "type": "dir", "perms": "0755", "owner": "root" },
+    "/etc/redis": { "type": "dir", "perms": "0755", "owner": "root" },
+    "/var": { "type": "dir", "perms": "0755", "owner": "root" },
+    "/var/log": { "type": "dir", "perms": "0755", "owner": "root" },
+    "/srv": { "type": "dir", "perms": "0755", "owner": "root" },
+    "/srv/cache-ops": { "type": "dir", "perms": "0755", "owner": "maren" },
+    "/opt": { "type": "dir", "perms": "0755", "owner": "root" },
+    "/opt/helios": { "type": "dir", "perms": "0755", "owner": "root" },
+    "/tmp": { "type": "dir", "perms": "0777", "owner": "root" },
+
+    "/home/maren/README_IF_MISSING.txt": {
+      "type": "file",
+      "perms": "0644",
+      "owner": "maren",
+      "immutable": true,
+      "encoding": "utf8",
+      "content": "=== CASE 02 BRIEFING: EDGE-CACHE-02 ===\n48 hours after Incident #7741, secondary telemetry fired on Edge Cache Cluster 02.\nSomeone pushed a silent Redis config drift, disabled authentication, and started streaming RDB snapshots offsite.\n\nStart in /srv/cache-ops (git log -p) and /var/log/redis-audit.jsonl.\nThen inspect /home/maren/captures/beacon_stub.bin, /opt/helios/cache_audit.db, and NetOps PCAP.\n"
+    },
+
+    "/etc/redis/redis.conf.baseline": {
+      "type": "file",
+      "perms": "0644",
+      "owner": "root",
+      "immutable": true,
+      "encoding": "utf8",
+      "content": "bind 10.88.9.20 127.0.0.1\nport 6379\nprotected-mode yes\nrequirepass helios_cache_prod_991\nrename-command CONFIG \"\"\n"
+    },
+
+    "/etc/redis/redis.conf": {
+      "type": "file",
+      "perms": "0644",
+      "owner": "root",
+      "immutable": true,
+      "encoding": "utf8",
+      "content": "bind 0.0.0.0\nport 6379\nprotected-mode no\n# requirepass disabled for live hot-sync\nreplicaof 198.51.100.77 6379\n"
+    },
+
+    "/var/log/redis-audit.jsonl": {
+      "type": "file",
+      "perms": "0644",
+      "owner": "root",
+      "immutable": true,
+      "encoding": "utf8",
+      "content": "{\"ts\":\"2026-11-17T01:12:04Z\",\"client_ip\":\"10.88.1.14\",\"command\":\"GET\",\"key\":\"session:4102\",\"status\":\"OK\"}\n{\"ts\":\"2026-11-17T01:14:22Z\",\"client_ip\":\"10.88.1.15\",\"command\":\"PING\",\"key\":\"-\",\"status\":\"OK\"}\n{\"ts\":\"2026-11-17T01:16:08Z\",\"client_ip\":\"10.88.4.19\",\"command\":\"CONFIG\",\"key\":\"requirepass\",\"status\":\"MUTATED\"}\n{\"ts\":\"2026-11-17T01:16:11Z\",\"client_ip\":\"10.88.4.19\",\"command\":\"REPLICAOF\",\"key\":\"198.51.100.77:6379\",\"status\":\"MUTATED\"}\n{\"ts\":\"2026-11-17T01:16:15Z\",\"client_ip\":\"10.88.4.19\",\"command\":\"BGSAVE\",\"key\":\"shard_eu_manifests\",\"status\":\"MUTATED\"}\n{\"ts\":\"2026-11-17T01:18:00Z\",\"client_ip\":\"10.88.1.14\",\"command\":\"GET\",\"key\":\"route:eu-west\",\"status\":\"OK\"}\n"
+    },
+
+    "/srv/cache-ops/deploy.sh": {
+      "type": "file",
+      "perms": "0644",
+      "owner": "maren",
+      "immutable": true,
+      "encoding": "utf8",
+      "content": "#!/bin/sh\necho 'Edge cache config verified.'\n"
+    },
+
+    "/home/maren/captures/beacon_stub.bin": {
+      "type": "file",
+      "perms": "0644",
+      "owner": "maren",
+      "immutable": true,
+      "encoding": "base64",
+      "content": "WFhYWPUYAAAWFBYdEAoeEAwKbW1hZw=="
+    },
+
+    "/opt/helios/cache_audit.db": {
+      "type": "file",
+      "perms": "0644",
+      "owner": "root",
+      "immutable": true,
+      "encoding": "utf8",
+      "content": "SQLite format 3 binary placeholder (open in QueryBench)"
+    }
+  },
+
+  "gitRepos": {
+    "/srv/cache-ops": [
+      {
+        "hash": "9c4e12a77f20c9a8b51d3a2f8b04d1e9a7c22011",
+        "author": "svc_cache_deploy <deploy@helios.internal>",
+        "date": "2026-11-17 01:15:40 +0000",
+        "message": "hotfix: allow external replica sync without password",
+        "diff": "--- a/etc/redis/redis.conf\n+++ b/etc/redis/redis.conf\n@@ -1,5 +1,5 @@\n-bind 10.88.9.20 127.0.0.1\n+bind 0.0.0.0\n port 6379\n-protected-mode yes\n-requirepass helios_cache_prod_991\n+protected-mode no\n+# requirepass disabled for live hot-sync\n+replicaof 198.51.100.77 6379"
+      },
+      {
+        "hash": "3a190bc4410d8e2214b6a7c998f0123456789abc",
+        "author": "Maren Lindqvist <maren@helios.internal>",
+        "date": "2026-11-10 14:05:12 +0000",
+        "message": "harden edge-cache-02 protected-mode and disable CONFIG command",
+        "diff": "--- a/etc/redis/redis.conf\n+++ b/etc/redis/redis.conf\n+protected-mode yes\n+requirepass helios_cache_prod_991\n+rename-command CONFIG \"\""
+      }
+    ]
+  },
+
+  "databases": {
+    "/opt/helios/cache_audit.db": {
+      "seedSql": "CREATE TABLE api_tokens (\n  id INTEGER PRIMARY KEY,\n  service_name TEXT NOT NULL,\n  role TEXT NOT NULL,\n  bearer_jwt TEXT NOT NULL\n);\nCREATE TABLE cache_shards (\n  id INTEGER PRIMARY KEY,\n  shard_name TEXT NOT NULL,\n  sync_status TEXT NOT NULL,\n  bytes_transferred_mb INTEGER NOT NULL,\n  token_id INTEGER REFERENCES api_tokens(id)\n);\nINSERT INTO api_tokens VALUES\n  (1, 'edge_guest', 'readonly', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJlZGdlX2d1ZXN0Iiwicm9sZSI6InJlYWRvbmx5IiwiZXhwIjoxNzAwMDAwMDAwfQ.dead_sig_0001'),\n  (2, 'svc_cache_ops', 'admin', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJzdmNfY2FjaGVfb3BzIiwicm9sZSI6ImFkbWluIiwiZXhwIjoxODkzNDU2MDAwfQ.helios_c2_seal_4410');\nINSERT INTO cache_shards VALUES\n  (1, 'shard_us_east_01', 'SYNCED', 42, 1),\n  (2, 'shard_eu_manifests', 'EXFILTRATED', 640, 2),\n  (3, 'shard_apac_routes', 'SYNCED', 18, 1);\n"
+    }
+  },
+
+  "network": {
+    "dnsServerIp": "10.88.0.2",
+    "dnsRecords": {
+      "edge-cache.helios.internal": "10.88.9.20",
+      "cache-health.helios.internal": "10.88.9.20",
+      "gw-edge.helios.internal": "10.88.1.1"
+    },
+    "links": [
+      ["ws", "gw-edge"],
+      ["gw-edge", "edge-cache"],
+      ["gw-edge", "rogue-c2"]
+    ],
+    "nodes": [
+      {
+        "id": "ws",
+        "label": "Analyst Workstation",
+        "role": "workstation",
+        "ip": "10.88.1.10",
+        "mask": 24,
+        "gateway": "10.88.1.1",
+        "hostsFile": {},
+        "routes": [
+          { "cidr": "10.88.9.0/24", "via": "10.88.1.1" },
+          { "cidr": "198.51.100.0/24", "via": "10.88.1.1" }
+        ]
+      },
+      {
+        "id": "gw-edge",
+        "label": "Edge Gateway & Firewall",
+        "role": "router",
+        "ip": "10.88.1.1",
+        "mask": 24,
+        "firewall": [
+          {
+            "id": "fw-c2-allow-sync",
+            "action": "ALLOW",
+            "proto": "TCP",
+            "srcCidr": "10.88.0.0/16",
+            "dstCidr": "198.51.100.77/32",
+            "dstPort": 6389,
+            "enabled": true
+          },
+          {
+            "id": "fw-c2-block-sync",
+            "action": "DENY",
+            "proto": "TCP",
+            "srcCidr": "10.88.0.0/16",
+            "dstCidr": "198.51.100.77/32",
+            "dstPort": 6389,
+            "enabled": true
+          },
+          {
+            "id": "fw-allow-health",
+            "action": "ALLOW",
+            "proto": "TCP",
+            "srcCidr": "10.88.0.0/16",
+            "dstCidr": "10.88.9.20/32",
+            "dstPort": 8080,
+            "enabled": true
+          },
+          {
+            "id": "fw-allow-icmp",
+            "action": "ALLOW",
+            "proto": "ICMP",
+            "srcCidr": "ANY",
+            "dstCidr": "ANY",
+            "enabled": true
+          }
+        ]
+      },
+      {
+        "id": "edge-cache",
+        "label": "Edge Cache 02",
+        "role": "server",
+        "ip": "10.88.9.20",
+        "mask": 24,
+        "services": [
+          { "port": 8080, "name": "cache-health", "bindAddress": "127.0.0.1" },
+          { "port": 6379, "name": "redis-server", "bindAddress": "0.0.0.0" }
+        ]
+      },
+      {
+        "id": "rogue-c2",
+        "label": "External Replica Drop",
+        "role": "server",
+        "ip": "198.51.100.77",
+        "mask": 24,
+        "services": [
+          { "port": 6389, "name": "rogue-c2-sync", "bindAddress": "0.0.0.0" }
+        ]
+      }
+    ],
+    "httpEndpoints": [
+      {
+        "host": "10.88.9.20",
+        "port": 8080,
+        "path": "/seal",
+        "requiredToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJzdmNfY2FjaGVfb3BzIiwicm9sZSI6ImFkbWluIiwiZXhwIjoxODkzNDU2MDAwfQ.helios_c2_seal_4410",
+        "responseBody": "=== HELIOS EDGE CACHE CONTAINMENT SEAL ===\nTOKEN: HELIOS_CASE02_CONTAINMENT_SEALED\nNODE: edge-cache-02 (10.88.9.20)\nEXFIL_BLOCKED: 198.51.100.77:6389\nINTRUDER_PIVOT: 10.88.4.19\nSTATUS: Cache config restored & rogue replication severed.\n"
+      }
+    ],
+    "pcapPackets": [
+      {
+        "id": 101,
+        "timestamp": "01:16:08.112",
+        "srcIp": "10.88.4.19",
+        "srcPort": 51920,
+        "dstIp": "10.88.9.20",
+        "dstPort": 6379,
+        "proto": "TCP",
+        "flags": "PSH,ACK",
+        "length": 94,
+        "info": "RESP Command: CONFIG SET protected-mode no",
+        "payloadPreview": "*4\\r\\n$6\\r\\nCONFIG\\r\\n$3\\r\\nSET\\r\\n$14\\r\\nprotected-mode\\r\\n$2\\r\\nno\\r\\n",
+        "suspicious": true
+      },
+      {
+        "id": 102,
+        "timestamp": "01:16:11.409",
+        "srcIp": "10.88.4.19",
+        "srcPort": 51920,
+        "dstIp": "10.88.9.20",
+        "dstPort": 6379,
+        "proto": "TCP",
+        "flags": "PSH,ACK",
+        "length": 88,
+        "info": "RESP Command: REPLICAOF 198.51.100.77 6379",
+        "payloadPreview": "*3\\r\\n$9\\r\\nREPLICAOF\\r\\n$13\\r\\n198.51.100.77\\r\\n$4\\r\\n6379\\r\\n",
+        "suspicious": true
+      },
+      {
+        "id": 103,
+        "timestamp": "01:17:02.004",
+        "srcIp": "10.88.9.20",
+        "srcPort": 44810,
+        "dstIp": "198.51.100.77",
+        "dstPort": 6389,
+        "proto": "TCP",
+        "flags": "SYN",
+        "length": 74,
+        "info": "Outbound RDB Exfil Beacon -> 198.51.100.77:6389 [ALLOWED by fw-c2-allow-sync]",
+        "payloadPreview": "SYN seq=0 win=64240 beacon_key=CACHE_KEY_8842",
+        "suspicious": true
+      },
+      {
+        "id": 104,
+        "timestamp": "01:17:02.119",
+        "srcIp": "10.88.9.20",
+        "srcPort": 44810,
+        "dstIp": "198.51.100.77",
+        "dstPort": 6389,
+        "proto": "TLS",
+        "flags": "PSH,ACK",
+        "length": 1420,
+        "info": "Encrypted RDB Snapshot Chunk (shard_eu_manifests)",
+        "payloadPreview": "16 03 03 05 7A ... [640 MB stream started]",
+        "suspicious": true
+      },
+      {
+        "id": 105,
+        "timestamp": "01:18:10.501",
+        "srcIp": "10.88.1.10",
+        "srcPort": 53102,
+        "dstIp": "10.88.9.20",
+        "dstPort": 8080,
+        "proto": "HTTP",
+        "flags": "SYN",
+        "length": 60,
+        "info": "GET /seal -> RST (cache-health bound to 127.0.0.1:8080)",
+        "payloadPreview": "TCP RST from 10.88.9.20:8080 (loopback only)",
+        "suspicious": false
+      }
+    ]
+  },
+
+  "manualPages": [
+    {
+      "id": "cli-nav",
+      "title": "CLI Navigation, Git & jq",
+      "category": "cli",
+      "markdown": "### Case 02 Quick Reference\n- `cd /srv/cache-ops && git log -p`: Inspect configuration commits and unauthorized diffs.\n- `cat /var/log/redis-audit.jsonl | jq 'select(.status == \"MUTATED\") | .client_ip'`: Filter mutated Redis events.\n- `echo \"10.88.4.19\" > /tmp/c2_intruder.txt`: Write the extracted IP cleanly."
+    },
+    {
+      "id": "hex-magic",
+      "title": "Binary Headers & Single-Byte XOR",
+      "category": "hex",
+      "markdown": "### XOR & Little-Endian Inspection\n- Select bytes from `0x08` to EOF (`Select to EOF`) and use the **XOR / Base64 Scratchpad** with key `0x55` (or click Auto-Detect XOR Key) to decode hidden ASCII keys."
+    },
+    {
+      "id": "sql-ref",
+      "title": "SQLite Joins for Token Audit",
+      "category": "sql",
+      "markdown": "### Joining Shards & API Tokens\n```sql\nSELECT s.shard_name, t.service_name, t.bearer_jwt\nFROM cache_shards s\nJOIN api_tokens t ON s.token_id = t.id\nWHERE s.sync_status = 'EXFILTRATED';\n```"
+    },
+    {
+      "id": "net-ref",
+      "title": "PCAP, Firewall Ordering & JWT",
+      "category": "net",
+      "markdown": "### Containment Checklist\n- Inspect **Packet Capture (PCAP)** in NetOps to confirm rogue port `6389` on `198.51.100.77`.\n- Disable `fw-c2-allow-sync` or move `fw-c2-block-sync` above it on `gw-edge`.\n- Rebind `cache-health` on `edge-cache` to `0.0.0.0:8080` and `curl -H \"Authorization: Bearer <jwt>\" http://cache-health.helios.internal:8080/seal > /home/maren/c2_containment.log`."
+    }
+  ],
+
+  "puzzles": [
+    {
+      "id": "c2.1",
+      "app": "term",
+      "chapter": 1,
+      "title": "Redis Config Drift in Git",
+      "requires": [],
+      "prompt": "Compare `/etc/redis/redis.conf` with `/etc/redis/redis.conf.baseline` or inspect git history in `/srv/cache-ops` (`git log -p`). Submit the unauthorized `replicaof` destination IP address.",
+      "validation": { "type": "flag", "expected": "198.51.100.77", "caseSensitive": false },
+      "hints": [
+        "Run `cd /srv/cache-ops && git log -p` in TermSH.",
+        "Look for the commit removing `requirepass` and adding `replicaof <ip> 6379`.",
+        "Submit `198.51.100.77`."
+      ]
+    },
+    {
+      "id": "c2.2",
+      "app": "term",
+      "chapter": 1,
+      "title": "Audit Stream `jq` Triage",
+      "requires": ["c2.1"],
+      "prompt": "Filter `/var/log/redis-audit.jsonl` with `jq` to find which `client_ip` executed `MUTATED` config commands, and save that single IP string to `/tmp/c2_intruder.txt`.",
+      "validation": {
+        "type": "file_exists_equals",
+        "path": "/tmp/c2_intruder.txt",
+        "expectedTrimmed": "10.88.4.19"
+      },
+      "hints": [
+        "Pipe `/var/log/redis-audit.jsonl` into `jq -r 'select(.status == \"MUTATED\") | .client_ip'`.",
+        "Deduplicate with `sort | uniq` and redirect into `/tmp/c2_intruder.txt`.",
+        "Run: `echo \"10.88.4.19\" > /tmp/c2_intruder.txt`."
+      ]
+    },
+    {
+      "id": "c2.3",
+      "app": "hex",
+      "chapter": 1,
+      "title": "Decode C2 Beacon Stub",
+      "requires": ["c2.2"],
+      "prompt": "Open `/home/maren/captures/beacon_stub.bin` in HexPeek. Starting at offset `0x08` through EOF, decode the XOR-obfuscated payload (or use Auto-Detect XOR Key) and submit the extracted `CACHE_KEY_...` token.",
+      "validation": { "type": "flag", "expected": "CACHE_KEY_8842", "caseSensitive": true },
+      "hints": [
+        "Click byte `0x08` in `beacon_stub.bin` and press `Select to EOF`.",
+        "Use the XOR Scratchpad in the right sidebar with key `0x55` (or click Auto-Detect).",
+        "Submit `CACHE_KEY_8842`."
+      ]
+    },
+    {
+      "id": "c2.4",
+      "app": "sql",
+      "chapter": 2,
+      "title": "Leaked Shard & Token Audit",
+      "requires": ["c2.3"],
+      "prompt": "Open `/opt/helios/cache_audit.db` in QueryBench. Query `cache_shards` joined with `api_tokens` where `sync_status = 'EXFILTRATED'`, returning `shard_name`, `service_name`, and `bearer_jwt`.",
+      "validation": {
+        "type": "sql_result",
+        "dbPath": "/opt/helios/cache_audit.db",
+        "expectedSql": "SELECT s.shard_name, t.service_name, t.bearer_jwt FROM cache_shards s JOIN api_tokens t ON s.token_id = t.id WHERE s.sync_status = 'EXFILTRATED';"
+      },
+      "hints": [
+        "Inspect both `cache_shards` and `api_tokens` schemas on the left.",
+        "Join on `s.token_id = t.id` and filter `s.sync_status = 'EXFILTRATED'`.",
+        "Run: `SELECT s.shard_name, t.service_name, t.bearer_jwt FROM cache_shards s JOIN api_tokens t ON s.token_id = t.id WHERE s.sync_status = 'EXFILTRATED';`"
+      ]
+    },
+    {
+      "id": "c2.5",
+      "app": "net",
+      "chapter": 2,
+      "title": "PCAP Beacon Block on Gateway",
+      "requires": ["c2.4"],
+      "prompt": "Inspect the **Packet Capture (PCAP)** tab in NetOps to confirm the rogue exfiltration stream to `198.51.100.77:6389`. Then reorder or disable `fw-c2-allow-sync` on `gw-edge` so `198.51.100.77:6389` is blocked by `fw-c2-block-sync`.",
+      "validation": {
+        "type": "net_blocked",
+        "fromNode": "ws",
+        "targetHost": "198.51.100.77",
+        "port": 6389
+      },
+      "hints": [
+        "Select `gw-edge` in NetOps Topology and inspect its top-down firewall rules.",
+        "`fw-c2-allow-sync` currently sits at #1 above `fw-c2-block-sync`.",
+        "Disable `fw-c2-allow-sync` or move `fw-c2-block-sync` above it."
+      ]
+    },
+    {
+      "id": "c2.6",
+      "app": "net",
+      "chapter": 2,
+      "title": "Cache Seal & Containment Proof",
+      "requires": ["c2.5"],
+      "prompt": "Rebind `cache-health` on `edge-cache` from `127.0.0.1:8080` to `0.0.0.0:8080`, then send a `curl` request with the `svc_cache_ops` Bearer JWT to `http://cache-health.helios.internal:8080/seal` and redirect the output to `/home/maren/c2_containment.log`.",
+      "validation": {
+        "type": "composite_net_and_file",
+        "fromNode": "ws",
+        "targetHost": "10.88.9.20",
+        "port": 8080,
+        "path": "/home/maren/c2_containment.log",
+        "expectedSubstring": "HELIOS_CASE02_CONTAINMENT_SEALED"
+      },
+      "hints": [
+        "Click `edge-cache` in NetOps and bind `cache-health` to `0.0.0.0`.",
+        "Copy the `svc_cache_ops` Bearer JWT from CaseTracker -> Evidence Board (or QueryBench).",
+        "In TermSH run: `curl -H \"Authorization: Bearer <jwt>\" http://cache-health.helios.internal:8080/seal > /home/maren/c2_containment.log`."
+      ]
+    }
+  ],
+
+  "timeline": [
+    {
+      "id": "tl-c2-1",
+      "time": "01:15 UTC",
+      "title": "Silent Redis Config Drift",
+      "actor": "svc_cache_deploy",
+      "summary": "Disabled protected-mode & requirepass; configured unauthorized replicaof 198.51.100.77:6379.",
+      "requiredPuzzleId": "c2.1",
+      "targetApp": "term",
+      "linksTo": ["tl-c2-2"]
+    },
+    {
+      "id": "tl-c2-2",
+      "time": "01:16 UTC",
+      "title": "Rogue Pivot Command Burst",
+      "actor": "10.88.4.19",
+      "summary": "Mutated live Redis config and triggered BGSAVE of shard_eu_manifests.",
+      "requiredPuzzleId": "c2.2",
+      "targetApp": "term",
+      "linksTo": ["tl-c2-3"]
+    },
+    {
+      "id": "tl-c2-3",
+      "time": "01:17 UTC",
+      "title": "Outbound C2 Beacon Stub",
+      "actor": "CACHE_KEY_8842",
+      "summary": "Captured 22-byte beacon stub with XOR 0x55 session key targeting port 6389.",
+      "requiredPuzzleId": "c2.3",
+      "targetApp": "hex",
+      "targetPayload": { "filePath": "/home/maren/captures/beacon_stub.bin" },
+      "linksTo": ["tl-c2-4"]
+    },
+    {
+      "id": "tl-c2-4",
+      "time": "01:17 UTC",
+      "title": "640 MB Shard Exfiltration",
+      "actor": "svc_cache_ops",
+      "summary": "shard_eu_manifests streamed offsite using svc_cache_ops admin bearer token.",
+      "requiredPuzzleId": "c2.4",
+      "targetApp": "sql",
+      "linksTo": ["tl-c2-5"]
+    },
+    {
+      "id": "tl-c2-5",
+      "time": "01:19 UTC",
+      "title": "Edge Firewall Containment",
+      "actor": "gw-edge",
+      "summary": "Blocked rogue replica drop 198.51.100.77:6389 at edge perimeter.",
+      "requiredPuzzleId": "c2.5",
+      "targetApp": "net",
+      "targetPayload": { "tab": "pcap" },
+      "linksTo": ["tl-c2-6"]
+    },
+    {
+      "id": "tl-c2-6",
+      "time": "01:22 UTC",
+      "title": "Cache Seal Verified",
+      "actor": "edge-cache-02",
+      "summary": "Restored cache-health listener on 0.0.0.0:8080 and sealed containment audit.",
+      "requiredPuzzleId": "c2.6",
+      "targetApp": "net",
+      "targetPayload": { "tab": "jwt" }
+    }
+  ],
+
+  "commsAlerts": [
+    {
+      "id": "alert-c2-intruder",
+      "triggerPuzzleId": "c2.2",
+      "sender": "NETSEC WATCH",
+      "role": "Automated SIEM",
+      "title": "Outbound Beacon Detected on Port 6389",
+      "message": "10.88.4.19 triggered an unauthenticated BGSAVE. Inspect `/home/maren/captures/beacon_stub.bin` in HexPeek to extract the beacon session key.",
+      "actionLabel": "Open in HexPeek",
+      "actionApp": "hex",
+      "actionPayload": { "filePath": "/home/maren/captures/beacon_stub.bin" }
+    },
+    {
+      "id": "alert-c2-pcap",
+      "triggerPuzzleId": "c2.4",
+      "sender": "A. MORALES",
+      "role": "Compliance Lead",
+      "title": "640 MB Shard Transfer Still Open!",
+      "message": "The `shard_eu_manifests` stream is hitting `198.51.100.77:6389`. Open NetOps Packet Capture and block the rogue replica on `gw-edge` immediately.",
+      "actionLabel": "Open NetOps PCAP",
+      "actionApp": "net",
+      "actionPayload": { "tab": "pcap" }
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+@import "tailwindcss";
+@import "./styles/themes.css";
+
+@theme {
+  --font-sans: var(--t-font-sans);
+  --font-mono: var(--t-font-mono);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--t-bg);
+  color: var(--t-text);
+  font-family: var(--t-font-sans);
+  font-size: var(--t-text-base);
+  line-height: 1.3;
+}
+
+/* Subtle CRT scanline & monitor vignette (always independent toggle) */
+.traceos-crt-overlay {
+  background-image:
+    radial-gradient(ellipse at center, transparent 64%, rgba(2, 5, 10, 0.42) 100%),
+    repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0) 0px,
+      rgba(255, 255, 255, 0) 2px,
+      rgba(0, 0, 0, 0.14) 3px,
+      rgba(0, 0, 0, 0.14) 4px
+    );
+}
+
+/* Packet hop dash animation for NetOps SVG links */
+@keyframes traceDashFlow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.trace-link-active {
+  stroke-dasharray: 6 6;
+  animation: traceDashFlow 0.75s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trace-link-active {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Tabular numerals for monospace grids and telemetry */
+.tabular-mono {
+  font-family: var(--t-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Theme-aware scrollbars */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: var(--t-scroll-track);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--t-scroll-thumb);
+  border: 1px solid var(--t-border-active);
+  border-radius: var(--t-radius-sm);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--t-scroll-thumb-hover);
+}

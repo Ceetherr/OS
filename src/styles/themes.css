@@ -1,0 +1,1015 @@
+/* ==========================================================================
+   TraceOS Design Token System — All 5 Themes
+   1. Retro 90s (default)
+   2. Cinematic
+   3. Neon Hacker
+   4. Detective Noir
+   5. Classic
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Theme 1: Retro 90s (Default)
+   Jersey 10 titles · IBM Plex Sans 14px UI/body · VT323 terminal only
+   -------------------------------------------------------------------------- */
+:root,
+:root[data-theme="retro90s"] {
+  color-scheme: light;
+
+  --t-font-display: "Jersey 10", "IBM Plex Sans", sans-serif;
+  --t-font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --t-font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --t-term-font: "VT323", "IBM Plex Mono", ui-monospace, monospace;
+
+  --t-text-xs: 13px;
+  --t-text-sm: 14px;
+  --t-text-base: 14px;
+  --t-text-lg: 15px;
+  --t-text-mono: 13.5px;
+  --t-text-mono-lg: 14px;
+  --t-term-size: 20px;
+  --t-text-heading-sm: 20px;
+  --t-text-heading: 23px;
+  --t-text-heading-lg: 28px;
+
+  /* Retro 90s Core Chrome Palette */
+  --t-bg: #14121c;
+  --t-surface: #c9c5d3;
+  --t-surface-2: #dad7e3;
+  --t-surface-3: #b5b0c2;
+  --t-surface-inset: #e7e4ef;
+  --t-overlay: rgba(20, 18, 28, 0.72);
+
+  /* Chrome Ink */
+  --t-text: #14121c;
+  --t-text-muted: #353046;
+  --t-text-dim: #48425c;
+
+  /* Title Bars */
+  --t-title-active-bg: #4b2a7b;
+  --t-title-active-text: #ffffff;
+  --t-title-active-accent: #f2c14e;
+  --t-title-active-border: #14121c;
+  --t-title-inactive-bg: #6c6880;
+  --t-title-inactive-text: #f7f5fc;
+  --t-title-inactive-accent: #d8d4e3;
+  --t-title-inactive-border: #4b4561;
+
+  /* Brand & Semantic Status */
+  --t-accent: #f2c14e;
+  --t-accent-ink: #14121c;
+  --t-accent-text: #4b2a7b;
+  --t-accent-soft-bg: #efe3be;
+
+  --t-primary-bg: #4b2a7b;
+  --t-primary-hover: #5e3796;
+  --t-primary-text: #ffffff;
+
+  --t-info: #1d3c7c;
+  --t-info-bg: #d9e1f2;
+  --t-success: #125432;
+  --t-success-bg: #cfe8d8;
+  --t-warning: #754700;
+  --t-warning-bg: #f6e7c1;
+  --t-alert: #9b2335;
+  --t-alert-hover: #b3293e;
+  --t-alert-ink: #ffffff;
+  --t-alert-bg: #f2d5da;
+
+  /* Terminal & Dark Forensic Screens */
+  --t-term-bg: #14121c;
+  --t-term-surface: #201c2d;
+  --t-term-surface-2: #2b263c;
+  --t-term-border: #4b4561;
+  --t-term-text: #ece9f4;
+  --t-term-muted: #bdb7ce;
+  --t-term-prompt: #f2c14e;
+  --t-term-user: #8be4ff;
+  --t-term-path: #ffffff;
+  --t-term-accent: #f2c14e;
+  --t-term-success: #79eeb0;
+  --t-term-info: #8ec5ff;
+  --t-term-error: #ff8ea2;
+  --t-term-select-bg: #4b2a7b;
+  --t-term-select-text: #f2c14e;
+
+  /* Code Wells & Dark Data Grids */
+  --t-code-bg: #14121c;
+  --t-code-surface: #1f1b2b;
+  --t-code-border: #48425c;
+  --t-code-text: #f2c14e;
+  --t-code-body: #ece9f4;
+  --t-code-muted: #b5afc7;
+  --t-code-success: #79eeb0;
+  --t-code-info: #8ec5ff;
+  --t-code-error: #ff8ea2;
+
+  /* CaseTracker & CaseBoard Surfaces */
+  --t-case-bg: #c9c5d3;
+  --t-case-surface: #dad7e3;
+  --t-case-card: #e7e4ef;
+  --t-case-text: #14121c;
+  --t-case-muted: #353046;
+  --t-case-border: #5a546d;
+  --t-case-edge-active: #4b2a7b;
+  --t-case-edge-dim: #7c768f;
+  --t-case-board-bg: #b8b3c4;
+
+  /* Desktop Wallpaper & Icons */
+  --t-wallpaper-base: #3f6f78;
+  --t-desktop-label-bg: rgba(20, 18, 28, 0.86);
+  --t-desktop-label-text: #f7f5fc;
+  --t-desktop-label-hover-bg: #4b2a7b;
+  --t-desktop-label-hover-text: #f2c14e;
+
+  /* Geometry, Borders, Bevels & Shadows */
+  --t-radius: 0px;
+  --t-radius-sm: 0px;
+  --t-border-w: 2px;
+  --t-border: #565069;
+  --t-border-subtle: #8b859d;
+  --t-border-active: #14121c;
+  --t-bevel-light: #f3f1f8;
+  --t-bevel-dark: #6f6982;
+  --t-bevel-deep: #14121c;
+
+  --t-shadow-window: 5px 5px 0px #14121c;
+  --t-shadow-window-inactive: 3px 3px 0px #2b2738;
+  --t-shadow-panel: 4px 4px 0px #14121c;
+  --t-shadow-btn: 2px 2px 0px #14121c;
+
+  /* Scrollbar */
+  --t-scroll-track: #b5b0c2;
+  --t-scroll-thumb: #6c6880;
+  --t-scroll-thumb-hover: #4b2a7b;
+}
+
+/* --------------------------------------------------------------------------
+   Theme 2: Cinematic
+   Obsidian glass surfaces (#0b0d10 / #171a1f) · Teal #5eead4 · Mountain ridge
+   -------------------------------------------------------------------------- */
+:root[data-theme="cinematic"] {
+  color-scheme: dark;
+
+  --t-font-display: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --t-font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --t-font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --t-term-font: "JetBrains Mono", ui-monospace, monospace;
+
+  --t-text-xs: 13px;
+  --t-text-sm: 14px;
+  --t-text-base: 14px;
+  --t-text-lg: 15px;
+  --t-text-mono: 13px;
+  --t-text-mono-lg: 14px;
+  --t-term-size: 14px;
+  --t-text-heading-sm: 15px;
+  --t-text-heading: 18px;
+  --t-text-heading-lg: 22px;
+
+  --t-bg: #0b0d10;
+  --t-surface: #171a1f;
+  --t-surface-2: #1f242c;
+  --t-surface-3: #12151a;
+  --t-surface-inset: #101318;
+  --t-overlay: rgba(6, 8, 12, 0.78);
+
+  --t-text: #eceef1;
+  --t-text-muted: #a6b0bc;
+  --t-text-dim: #7b8694;
+
+  --t-title-active-bg: #202630;
+  --t-title-active-text: #eceef1;
+  --t-title-active-accent: #5eead4;
+  --t-title-active-border: #334155;
+  --t-title-inactive-bg: #12151a;
+  --t-title-inactive-text: #94a3b8;
+  --t-title-inactive-accent: #64748b;
+  --t-title-inactive-border: #232831;
+
+  --t-accent: #5eead4;
+  --t-accent-ink: #0b0d10;
+  --t-accent-text: #5eead4;
+  --t-accent-soft-bg: rgba(94, 234, 212, 0.14);
+
+  --t-primary-bg: #0f766e;
+  --t-primary-hover: #115e59;
+  --t-primary-text: #f0fdfa;
+
+  --t-info: #7dd3fc;
+  --t-info-bg: rgba(14, 116, 144, 0.24);
+  --t-success: #5eead4;
+  --t-success-bg: rgba(15, 118, 110, 0.26);
+  --t-warning: #fbbf24;
+  --t-warning-bg: rgba(180, 83, 9, 0.26);
+  --t-alert: #f87171;
+  --t-alert-hover: #ef4444;
+  --t-alert-ink: #0b0d10;
+  --t-alert-bg: rgba(185, 28, 28, 0.28);
+
+  --t-term-bg: #0b0d10;
+  --t-term-surface: #12161c;
+  --t-term-surface-2: #191f27;
+  --t-term-border: #2b3340;
+  --t-term-text: #eceef1;
+  --t-term-muted: #98a2b3;
+  --t-term-prompt: #5eead4;
+  --t-term-user: #93c5fd;
+  --t-term-path: #f8fafc;
+  --t-term-accent: #5eead4;
+  --t-term-success: #5eead4;
+  --t-term-info: #7dd3fc;
+  --t-term-error: #fca5a5;
+  --t-term-select-bg: #134e4a;
+  --t-term-select-text: #5eead4;
+
+  --t-code-bg: #0b0d10;
+  --t-code-surface: #13171d;
+  --t-code-border: #2b3340;
+  --t-code-text: #5eead4;
+  --t-code-body: #eceef1;
+  --t-code-muted: #94a3b8;
+  --t-code-success: #5eead4;
+  --t-code-info: #7dd3fc;
+  --t-code-error: #fca5a5;
+
+  --t-case-bg: #171a1f;
+  --t-case-surface: #1c2026;
+  --t-case-card: #12151a;
+  --t-case-text: #eceef1;
+  --t-case-muted: #a6b0bc;
+  --t-case-border: #2c333f;
+  --t-case-edge-active: #5eead4;
+  --t-case-edge-dim: #475569;
+  --t-case-board-bg: #0f1216;
+
+  --t-wallpaper-base: #0b0d10;
+  --t-desktop-label-bg: rgba(11, 13, 16, 0.78);
+  --t-desktop-label-text: #eceef1;
+  --t-desktop-label-hover-bg: #0f766e;
+  --t-desktop-label-hover-text: #5eead4;
+
+  --t-radius: 8px;
+  --t-radius-sm: 6px;
+  --t-border-w: 1px;
+  --t-border: #2c333f;
+  --t-border-subtle: #242a34;
+  --t-border-active: #3b4656;
+  --t-bevel-light: #2d3542;
+  --t-bevel-dark: #252b36;
+  --t-bevel-deep: #252b36;
+
+  --t-shadow-window: 0 22px 48px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(94, 234, 212, 0.12);
+  --t-shadow-window-inactive: 0 10px 26px rgba(0, 0, 0, 0.45);
+  --t-shadow-panel: 0 20px 44px rgba(0, 0, 0, 0.65);
+  --t-shadow-btn: 0 4px 12px rgba(0, 0, 0, 0.35);
+
+  --t-scroll-track: #111419;
+  --t-scroll-thumb: #333c4a;
+  --t-scroll-thumb-hover: #5eead4;
+}
+
+/* --------------------------------------------------------------------------
+   Theme 3: Neon Hacker
+   Void #07060d · Surface #0c0a18 · Green #39ffb0 · Pink #ff5cc8 · Violet #6d5dfc
+   -------------------------------------------------------------------------- */
+:root[data-theme="neon"] {
+  color-scheme: dark;
+
+  --t-font-display: "Chakra Petch", "JetBrains Mono", sans-serif;
+  --t-font-sans: "JetBrains Mono", ui-monospace, monospace;
+  --t-font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --t-term-font: "JetBrains Mono", ui-monospace, monospace;
+
+  --t-text-xs: 13px;
+  --t-text-sm: 13.5px;
+  --t-text-base: 13.5px;
+  --t-text-lg: 14.5px;
+  --t-text-mono: 13px;
+  --t-text-mono-lg: 13.5px;
+  --t-term-size: 14px;
+  --t-text-heading-sm: 16px;
+  --t-text-heading: 18px;
+  --t-text-heading-lg: 22px;
+
+  --t-bg: #07060d;
+  --t-surface: #0c0a18;
+  --t-surface-2: #141128;
+  --t-surface-3: #090713;
+  --t-surface-inset: #080612;
+  --t-overlay: rgba(5, 4, 11, 0.84);
+
+  --t-text: #eef0ff;
+  --t-text-muted: #b0add6;
+  --t-text-dim: #7f7aa8;
+
+  --t-title-active-bg: #261d5c;
+  --t-title-active-text: #39ffb0;
+  --t-title-active-accent: #ff5cc8;
+  --t-title-active-border: #6d5dfc;
+  --t-title-inactive-bg: #110e22;
+  --t-title-inactive-text: #9490bd;
+  --t-title-inactive-accent: #6d5dfc;
+  --t-title-inactive-border: #2b2452;
+
+  --t-accent: #39ffb0;
+  --t-accent-ink: #07060d;
+  --t-accent-text: #39ffb0;
+  --t-accent-soft-bg: rgba(57, 255, 176, 0.14);
+
+  --t-primary-bg: #6d5dfc;
+  --t-primary-hover: #7e70ff;
+  --t-primary-text: #ffffff;
+
+  --t-info: #62e3ff;
+  --t-info-bg: rgba(109, 93, 252, 0.22);
+  --t-success: #39ffb0;
+  --t-success-bg: rgba(57, 255, 176, 0.14);
+  --t-warning: #ffd166;
+  --t-warning-bg: rgba(255, 209, 102, 0.15);
+  --t-alert: #ff5cc8;
+  --t-alert-hover: #ff7ad2;
+  --t-alert-ink: #07060d;
+  --t-alert-bg: rgba(255, 92, 200, 0.16);
+
+  --t-term-bg: #07060d;
+  --t-term-surface: #0f0d1f;
+  --t-term-surface-2: #171330;
+  --t-term-border: #3a307a;
+  --t-term-text: #e6ffe8;
+  --t-term-muted: #9892c4;
+  --t-term-prompt: #39ffb0;
+  --t-term-user: #ff5cc8;
+  --t-term-path: #ffffff;
+  --t-term-accent: #39ffb0;
+  --t-term-success: #39ffb0;
+  --t-term-info: #62e3ff;
+  --t-term-error: #ff5cc8;
+  --t-term-select-bg: #2e1e75;
+  --t-term-select-text: #39ffb0;
+
+  --t-code-bg: #07060d;
+  --t-code-surface: #0f0d1e;
+  --t-code-border: #382f73;
+  --t-code-text: #39ffb0;
+  --t-code-body: #eef0ff;
+  --t-code-muted: #9690c2;
+  --t-code-success: #39ffb0;
+  --t-code-info: #62e3ff;
+  --t-code-error: #ff5cc8;
+
+  --t-case-bg: #0c0a18;
+  --t-case-surface: #131026;
+  --t-case-card: #090713;
+  --t-case-text: #eef0ff;
+  --t-case-muted: #aba6d1;
+  --t-case-border: #3a3175;
+  --t-case-edge-active: #39ffb0;
+  --t-case-edge-dim: #463c88;
+  --t-case-board-bg: #07060d;
+
+  --t-wallpaper-base: #07060d;
+  --t-desktop-label-bg: rgba(7, 6, 13, 0.88);
+  --t-desktop-label-text: #39ffb0;
+  --t-desktop-label-hover-bg: #6d5dfc;
+  --t-desktop-label-hover-text: #ffffff;
+
+  --t-radius: 0px;
+  --t-radius-sm: 0px;
+  --t-border-w: 1px;
+  --t-border: #352d6b;
+  --t-border-subtle: #251f4d;
+  --t-border-active: #6d5dfc;
+  --t-bevel-light: #493e99;
+  --t-bevel-dark: #2f2763;
+  --t-bevel-deep: #493e99;
+
+  --t-shadow-window: 0 0 0 1px #6d5dfc, 0 0 24px rgba(109, 93, 252, 0.34), 0 0 8px rgba(57, 255, 176, 0.14);
+  --t-shadow-window-inactive: 0 0 0 1px #272052, 0 10px 24px rgba(0, 0, 0, 0.65);
+  --t-shadow-panel: 0 0 0 1px #6d5dfc, 0 0 26px rgba(109, 93, 252, 0.36);
+  --t-shadow-btn: 0 0 10px rgba(57, 255, 176, 0.28);
+
+  --t-scroll-track: #080612;
+  --t-scroll-thumb: #3c3378;
+  --t-scroll-thumb-hover: #39ffb0;
+}
+
+/* --------------------------------------------------------------------------
+   Theme 4: Detective Noir
+   Espresso #121110 / #1b1917 · Gold #d9a85c · Crimson #9b2c1f · Paper Case Files #e8e0cf
+   -------------------------------------------------------------------------- */
+:root[data-theme="noir"] {
+  color-scheme: dark;
+
+  --t-font-display: "Playfair Display", Georgia, serif;
+  --t-font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --t-font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --t-term-font: "IBM Plex Mono", ui-monospace, monospace;
+
+  --t-text-xs: 13px;
+  --t-text-sm: 14px;
+  --t-text-base: 14px;
+  --t-text-lg: 15px;
+  --t-text-mono: 13px;
+  --t-text-mono-lg: 14px;
+  --t-term-size: 14px;
+  --t-text-heading-sm: 16px;
+  --t-text-heading: 19px;
+  --t-text-heading-lg: 24px;
+
+  --t-bg: #121110;
+  --t-surface: #1b1917;
+  --t-surface-2: #25211d;
+  --t-surface-3: #151311;
+  --t-surface-inset: #13110f;
+  --t-overlay: rgba(12, 10, 8, 0.82);
+
+  --t-text: #f0e7d6;
+  --t-text-muted: #c2b59f;
+  --t-text-dim: #8f826f;
+
+  --t-title-active-bg: #2e2720;
+  --t-title-active-text: #f5ecdc;
+  --t-title-active-accent: #d9a85c;
+  --t-title-active-border: #d9a85c;
+  --t-title-inactive-bg: #1b1815;
+  --t-title-inactive-text: #9d907d;
+  --t-title-inactive-accent: #7a6d5a;
+  --t-title-inactive-border: #3a332b;
+
+  --t-accent: #d9a85c;
+  --t-accent-ink: #1b1917;
+  --t-accent-text: #e6ba73;
+  --t-accent-soft-bg: rgba(217, 168, 92, 0.16);
+
+  --t-primary-bg: #9b2c1f;
+  --t-primary-hover: #b43425;
+  --t-primary-text: #fdf7ec;
+
+  --t-info: #9ec0d8;
+  --t-info-bg: rgba(65, 98, 124, 0.26);
+  --t-success: #8cc99f;
+  --t-success-bg: rgba(43, 102, 65, 0.28);
+  --t-warning: #d9a85c;
+  --t-warning-bg: rgba(173, 120, 38, 0.24);
+  --t-alert: #e3786a;
+  --t-alert-hover: #b43425;
+  --t-alert-ink: #fdf7ec;
+  --t-alert-bg: rgba(155, 44, 31, 0.28);
+
+  --t-term-bg: #121110;
+  --t-term-surface: #1b1917;
+  --t-term-surface-2: #24201c;
+  --t-term-border: #433a30;
+  --t-term-text: #efe6d5;
+  --t-term-muted: #b0a28d;
+  --t-term-prompt: #d9a85c;
+  --t-term-user: #e5c488;
+  --t-term-path: #fbf5e8;
+  --t-term-accent: #d9a85c;
+  --t-term-success: #93cf9f;
+  --t-term-info: #9bc0dc;
+  --t-term-error: #e87f72;
+  --t-term-select-bg: #4f1c16;
+  --t-term-select-text: #f3e8d4;
+
+  --t-code-bg: #121110;
+  --t-code-surface: #1c1916;
+  --t-code-border: #433a30;
+  --t-code-text: #d9a85c;
+  --t-code-body: #efe6d5;
+  --t-code-muted: #a99b86;
+  --t-code-success: #93cf9f;
+  --t-code-info: #9bc0dc;
+  --t-code-error: #e87f72;
+
+  /* Aged Paper Dossier Palette for CaseTracker & CaseBoard */
+  --t-case-bg: #e8e0cf;
+  --t-case-surface: #ddd2bc;
+  --t-case-card: #f3ecdd;
+  --t-case-text: #221e19;
+  --t-case-muted: #52483b;
+  --t-case-border: #8c7a60;
+  --t-case-edge-active: #9b2c1f;
+  --t-case-edge-dim: #928168;
+  --t-case-board-bg: #d7ccb5;
+
+  --t-wallpaper-base: #121110;
+  --t-desktop-label-bg: rgba(20, 17, 14, 0.88);
+  --t-desktop-label-text: #f0e7d6;
+  --t-desktop-label-hover-bg: #9b2c1f;
+  --t-desktop-label-hover-text: #f5ecdc;
+
+  --t-radius: 2px;
+  --t-radius-sm: 2px;
+  --t-border-w: 1px;
+  --t-border: #453c32;
+  --t-border-subtle: #312a22;
+  --t-border-active: #9c7d4d;
+  --t-bevel-light: #5c4f41;
+  --t-bevel-dark: #383027;
+  --t-bevel-deep: #383027;
+
+  --t-shadow-window: 0 18px 40px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(217, 168, 92, 0.25);
+  --t-shadow-window-inactive: 0 8px 22px rgba(0, 0, 0, 0.52);
+  --t-shadow-panel: 0 18px 42px rgba(0, 0, 0, 0.75);
+  --t-shadow-btn: 0 2px 6px rgba(0, 0, 0, 0.45);
+
+  --t-scroll-track: #151311;
+  --t-scroll-thumb: #4b4136;
+  --t-scroll-thumb-hover: #d9a85c;
+}
+
+/* Scoped Paper Case-File Ink & Stamp Overrides for CaseTracker & CaseBoard in Noir */
+:root[data-theme="noir"] .t-case-file {
+  --t-text: #221e19;
+  --t-text-muted: #52483b;
+  --t-text-dim: #6f6150;
+  --t-surface: #e8e0cf;
+  --t-surface-2: #ded2bc;
+  --t-surface-3: #d2c4aa;
+  --t-surface-inset: #f6f1e4;
+  --t-accent-text: #8b2317;
+  --t-primary-bg: #9b2c1f;
+  --t-primary-hover: #b33425;
+  --t-primary-text: #fdf7ec;
+  --t-title-active-bg: #2b241d;
+  --t-title-active-text: #f3ecdd;
+  --t-title-inactive-accent: #b8a890;
+  --t-info: #1f4466;
+  --t-info-bg: #dbe3e8;
+  --t-success: #1b5b36;
+  --t-success-bg: #d4e4d6;
+  --t-warning: #7a4b06;
+  --t-warning-bg: #f2e1b6;
+  --t-alert: #9b2c1f;
+  --t-alert-bg: #eed3ce;
+  --t-border: #8c7a60;
+  --t-border-subtle: #c4b59b;
+  --t-border-active: #574a38;
+  --t-bevel-light: #b8a78b;
+  --t-bevel-dark: #7a6950;
+  --t-bevel-deep: #574a38;
+}
+
+/* --------------------------------------------------------------------------
+   Theme 5: Classic
+   Original Kali-inspired dark blue · Larger text, higher contrast, clear active window
+   -------------------------------------------------------------------------- */
+:root[data-theme="classic"] {
+  color-scheme: dark;
+
+  --t-font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --t-font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --t-font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --t-term-font: "JetBrains Mono", ui-monospace, monospace;
+
+  --t-text-xs: 13px;
+  --t-text-sm: 14px;
+  --t-text-base: 14px;
+  --t-text-lg: 15px;
+  --t-text-mono: 13.5px;
+  --t-text-mono-lg: 14px;
+  --t-term-size: 14px;
+  --t-text-heading-sm: 15.5px;
+  --t-text-heading: 18px;
+  --t-text-heading-lg: 22px;
+
+  --t-bg: #070a0f;
+  --t-surface: #0d1522;
+  --t-surface-2: #142033;
+  --t-surface-3: #0a101b;
+  --t-surface-inset: #080e18;
+  --t-overlay: rgba(4, 7, 13, 0.8);
+
+  --t-text: #f1f5f9;
+  --t-text-muted: #b0c0d4;
+  --t-text-dim: #7b90aa;
+
+  /* Clearly distinct active vs inactive tactical blue titlebars */
+  --t-title-active-bg: #18365c;
+  --t-title-active-text: #ffffff;
+  --t-title-active-accent: #38bdf8;
+  --t-title-active-border: #38bdf8;
+  --t-title-inactive-bg: #0b121e;
+  --t-title-inactive-text: #8ba0ba;
+  --t-title-inactive-accent: #475569;
+  --t-title-inactive-border: #1d2b42;
+
+  --t-accent: #38bdf8;
+  --t-accent-ink: #070a0f;
+  --t-accent-text: #38bdf8;
+  --t-accent-soft-bg: rgba(56, 189, 248, 0.16);
+
+  --t-primary-bg: #1d4ed8;
+  --t-primary-hover: #2563eb;
+  --t-primary-text: #ffffff;
+
+  --t-info: #60a5fa;
+  --t-info-bg: rgba(37, 99, 235, 0.24);
+  --t-success: #34d399;
+  --t-success-bg: rgba(16, 185, 129, 0.2);
+  --t-warning: #fbbf24;
+  --t-warning-bg: rgba(245, 158, 11, 0.2);
+  --t-alert: #fb7185;
+  --t-alert-hover: #e11d48;
+  --t-alert-ink: #ffffff;
+  --t-alert-bg: rgba(225, 29, 72, 0.24);
+
+  --t-term-bg: #070a0f;
+  --t-term-surface: #0d1522;
+  --t-term-surface-2: #142033;
+  --t-term-border: #223552;
+  --t-term-text: #e2e8f0;
+  --t-term-muted: #94a3b8;
+  --t-term-prompt: #38bdf8;
+  --t-term-user: #34d399;
+  --t-term-path: #f8fafc;
+  --t-term-accent: #38bdf8;
+  --t-term-success: #34d399;
+  --t-term-info: #60a5fa;
+  --t-term-error: #fb7185;
+  --t-term-select-bg: #1e3a5f;
+  --t-term-select-text: #38bdf8;
+
+  --t-code-bg: #070a0f;
+  --t-code-surface: #0e1624;
+  --t-code-border: #223552;
+  --t-code-text: #38bdf8;
+  --t-code-body: #f1f5f9;
+  --t-code-muted: #94a3b8;
+  --t-code-success: #34d399;
+  --t-code-info: #60a5fa;
+  --t-code-error: #fb7185;
+
+  --t-case-bg: #0d1522;
+  --t-case-surface: #131f31;
+  --t-case-card: #0a101b;
+  --t-case-text: #f1f5f9;
+  --t-case-muted: #b0c0d4;
+  --t-case-border: #243857;
+  --t-case-edge-active: #38bdf8;
+  --t-case-edge-dim: #334a6e;
+  --t-case-board-bg: #080d16;
+
+  --t-wallpaper-base: #070a0f;
+  --t-desktop-label-bg: rgba(7, 10, 15, 0.88);
+  --t-desktop-label-text: #f1f5f9;
+  --t-desktop-label-hover-bg: #1d4ed8;
+  --t-desktop-label-hover-text: #38bdf8;
+
+  --t-radius: 3px;
+  --t-radius-sm: 2px;
+  --t-border-w: 2px;
+  --t-border: #223552;
+  --t-border-subtle: #18263d;
+  --t-border-active: #38bdf8;
+  --t-bevel-light: #2b4469;
+  --t-bevel-dark: #1d2e47;
+  --t-bevel-deep: #1d2e47;
+
+  --t-shadow-window: 0 18px 42px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(56, 189, 248, 0.45);
+  --t-shadow-window-inactive: 0 6px 18px rgba(0, 0, 0, 0.45);
+  --t-shadow-panel: 0 18px 42px rgba(0, 0, 0, 0.78);
+  --t-shadow-btn: 0 2px 6px rgba(0, 0, 0, 0.4);
+
+  --t-scroll-track: #080d16;
+  --t-scroll-thumb: #243857;
+  --t-scroll-thumb-hover: #38bdf8;
+}
+
+/* ==========================================================================
+   Wallpaper Patterns per Theme (Pure CSS + inline SVG layers, offline safe)
+   ========================================================================== */
+.traceos-wallpaper {
+  background-color: var(--t-wallpaper-base);
+}
+
+/* 1. Retro 90s: Dithered teal pixel matrix (#3f6f78) */
+:root[data-theme="retro90s"] .traceos-wallpaper,
+:root:not([data-theme]) .traceos-wallpaper {
+  background-color: #3f6f78;
+  background-image:
+    linear-gradient(45deg, rgba(20, 18, 28, 0.14) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(20, 18, 28, 0.14) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(201, 197, 211, 0.11) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(201, 197, 211, 0.11) 75%);
+  background-size: 4px 4px;
+  background-position: 0 0, 0 2px, 2px -2px, -2px 0;
+}
+
+/* 2. Cinematic: Mist-layered alpine mountain silhouettes at twilight */
+:root[data-theme="cinematic"] .traceos-wallpaper {
+  background-color: #0b0d10;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%230b0d10'/%3E%3Cstop offset='55%25' stop-color='%23121a24'/%3E%3Cstop offset='100%25' stop-color='%2318282f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1600' height='900' fill='url(%23sky)'/%3E%3Ccircle cx='1220' cy='210' r='160' fill='%235eead4' opacity='0.06'/%3E%3Cpath d='M0 640 L210 470 L410 580 L680 390 L940 560 L1210 420 L1460 540 L1600 470 L1600 900 L0 900 Z' fill='%23141b24'/%3E%3Cpath d='M0 710 L290 540 L520 650 L790 480 L1080 650 L1340 520 L1600 620 L1600 900 L0 900 Z' fill='%2310151c'/%3E%3Cpath d='M0 780 L340 660 L640 740 L980 630 L1320 730 L1600 670 L1600 900 L0 900 Z' fill='%230b0d10'/%3E%3C/svg%3E");
+  background-size: cover;
+  background-position: center bottom;
+}
+
+/* 3. Neon Hacker: Perspective cyber laser grid over deep void */
+:root[data-theme="neon"] .traceos-wallpaper {
+  background-color: #07060d;
+  background-image:
+    radial-gradient(ellipse at 52% 24%, rgba(109, 93, 252, 0.24) 0%, transparent 56%),
+    radial-gradient(ellipse at 78% 72%, rgba(255, 92, 200, 0.12) 0%, transparent 48%),
+    linear-gradient(to right, rgba(57, 255, 176, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(109, 93, 252, 0.1) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+}
+
+/* 4. Detective Noir: Warm brass lamp pool over dark desk blotter & woodgrain */
+:root[data-theme="noir"] .traceos-wallpaper {
+  background-color: #121110;
+  background-image:
+    radial-gradient(ellipse at 70% 24%, rgba(217, 168, 92, 0.16) 0%, rgba(155, 44, 31, 0.06) 38%, transparent 72%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 240, 215, 0.018) 0px,
+      rgba(255, 240, 215, 0.018) 2px,
+      transparent 2px,
+      transparent 14px
+    ),
+    radial-gradient(circle at 50% 50%, transparent 45%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+/* 5. Classic: Tactical dark navy telemetry grid */
+:root[data-theme="classic"] .traceos-wallpaper {
+  background-color: #070a0f;
+  background-image:
+    radial-gradient(ellipse at 65% 25%, rgba(37, 99, 235, 0.2) 0%, transparent 58%),
+    linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+  background-size: 100% 100%, 28px 28px, 28px 28px;
+}
+
+/* ==========================================================================
+   Scoped Semantic Typography & Chrome Classes
+   ========================================================================== */
+.t-font-sans {
+  font-family: var(--t-font-sans);
+}
+
+.t-font-display {
+  font-family: var(--t-font-display);
+}
+
+.t-text-xs {
+  font-size: var(--t-text-xs);
+  line-height: 1.3;
+}
+
+.t-text-sm {
+  font-size: var(--t-text-sm);
+  line-height: 1.35;
+}
+
+.t-text-lg {
+  font-size: var(--t-text-lg);
+  line-height: 1.3;
+}
+
+.t-heading-sm {
+  font-family: var(--t-font-display);
+  font-size: var(--t-text-heading-sm);
+  line-height: 1.2;
+}
+
+.t-heading {
+  font-family: var(--t-font-display);
+  font-size: var(--t-text-heading);
+  line-height: 1.18;
+}
+
+.t-heading-lg {
+  font-family: var(--t-font-display);
+  font-size: var(--t-text-heading-lg);
+  line-height: 1.12;
+}
+
+.t-text-mono {
+  font-family: var(--t-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--t-text-mono);
+  line-height: 1.32;
+}
+
+.t-text-mono-lg {
+  font-family: var(--t-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--t-text-mono-lg);
+  line-height: 1.36;
+}
+
+.t-term-font {
+  font-family: var(--t-term-font);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--t-term-size);
+  line-height: 1.3;
+}
+
+/* Chrome Bevel / Flat Container Rules */
+.t-bevel-outset {
+  border-top: var(--t-border-w) solid var(--t-bevel-light);
+  border-left: var(--t-border-w) solid var(--t-bevel-light);
+  border-right: var(--t-border-w) solid var(--t-bevel-dark);
+  border-bottom: var(--t-border-w) solid var(--t-bevel-dark);
+  border-radius: var(--t-radius-sm);
+}
+
+.t-bevel-inset {
+  border-top: var(--t-border-w) solid var(--t-bevel-dark);
+  border-left: var(--t-border-w) solid var(--t-bevel-dark);
+  border-right: var(--t-border-w) solid var(--t-bevel-light);
+  border-bottom: var(--t-border-w) solid var(--t-bevel-light);
+  border-radius: var(--t-radius-sm);
+}
+
+.t-window-active {
+  background-color: var(--t-surface);
+  color: var(--t-text);
+  border: var(--t-border-w) solid var(--t-border-active);
+  box-shadow: var(--t-shadow-window);
+  border-radius: var(--t-radius);
+}
+
+.t-window-inactive {
+  background-color: var(--t-surface);
+  color: var(--t-text);
+  border: var(--t-border-w) solid var(--t-border);
+  box-shadow: var(--t-shadow-window-inactive);
+  border-radius: var(--t-radius);
+}
+
+:root[data-theme="classic"] .t-window-inactive,
+:root[data-theme="cinematic"] .t-window-inactive,
+:root[data-theme="neon"] .t-window-inactive {
+  opacity: 0.94;
+}
+
+.t-panel {
+  background-color: var(--t-surface);
+  color: var(--t-text);
+  border: var(--t-border-w) solid var(--t-border-active);
+  box-shadow: var(--t-shadow-panel);
+  border-radius: var(--t-radius);
+}
+
+.t-btn {
+  background-color: var(--t-surface-2);
+  color: var(--t-text);
+  border-top: var(--t-border-w) solid var(--t-bevel-light);
+  border-left: var(--t-border-w) solid var(--t-bevel-light);
+  border-right: var(--t-border-w) solid var(--t-bevel-deep);
+  border-bottom: var(--t-border-w) solid var(--t-bevel-deep);
+  border-radius: var(--t-radius-sm);
+  transition: background-color 110ms ease, color 110ms ease, border-color 110ms ease;
+}
+
+.t-btn:hover:not(:disabled) {
+  background-color: var(--t-surface-inset);
+}
+
+:root[data-theme="retro90s"] .t-btn:active:not(:disabled),
+:root:not([data-theme]) .t-btn:active:not(:disabled) {
+  border-top: 2px solid var(--t-bevel-deep);
+  border-left: 2px solid var(--t-bevel-deep);
+  border-right: 2px solid var(--t-bevel-light);
+  border-bottom: 2px solid var(--t-bevel-light);
+}
+
+:root[data-theme="cinematic"] .t-btn,
+:root[data-theme="neon"] .t-btn,
+:root[data-theme="noir"] .t-btn,
+:root[data-theme="classic"] .t-btn {
+  border: 1px solid var(--t-border);
+}
+
+:root[data-theme="cinematic"] .t-btn:hover:not(:disabled),
+:root[data-theme="neon"] .t-btn:hover:not(:disabled),
+:root[data-theme="noir"] .t-btn:hover:not(:disabled),
+:root[data-theme="classic"] .t-btn:hover:not(:disabled) {
+  border-color: var(--t-accent);
+}
+
+.t-btn-primary {
+  background-color: var(--t-primary-bg);
+  color: var(--t-primary-text);
+  border-top: var(--t-border-w) solid rgba(255, 255, 255, 0.35);
+  border-left: var(--t-border-w) solid rgba(255, 255, 255, 0.35);
+  border-right: var(--t-border-w) solid var(--t-bevel-deep);
+  border-bottom: var(--t-border-w) solid var(--t-bevel-deep);
+  border-radius: var(--t-radius-sm);
+  transition: background-color 110ms ease, box-shadow 110ms ease;
+}
+
+:root[data-theme="cinematic"] .t-btn-primary,
+:root[data-theme="neon"] .t-btn-primary,
+:root[data-theme="noir"] .t-btn-primary,
+:root[data-theme="classic"] .t-btn-primary {
+  border: 1px solid var(--t-primary-hover);
+}
+
+:root[data-theme="neon"] .t-btn-primary {
+  box-shadow: 0 0 10px rgba(109, 93, 252, 0.35);
+}
+
+.t-btn-primary:hover:not(:disabled) {
+  background-color: var(--t-primary-hover);
+}
+
+.t-btn-accent {
+  background-color: var(--t-accent);
+  color: var(--t-accent-ink);
+  border-top: var(--t-border-w) solid rgba(255, 255, 255, 0.55);
+  border-left: var(--t-border-w) solid rgba(255, 255, 255, 0.55);
+  border-right: var(--t-border-w) solid var(--t-bevel-deep);
+  border-bottom: var(--t-border-w) solid var(--t-bevel-deep);
+  border-radius: var(--t-radius-sm);
+}
+
+:root[data-theme="cinematic"] .t-btn-accent,
+:root[data-theme="neon"] .t-btn-accent,
+:root[data-theme="noir"] .t-btn-accent,
+:root[data-theme="classic"] .t-btn-accent {
+  border: 1px solid var(--t-accent);
+}
+
+.t-btn-alert {
+  background-color: var(--t-alert);
+  color: var(--t-alert-ink);
+  border-top: var(--t-border-w) solid rgba(255, 255, 255, 0.35);
+  border-left: var(--t-border-w) solid rgba(255, 255, 255, 0.35);
+  border-right: var(--t-border-w) solid var(--t-bevel-deep);
+  border-bottom: var(--t-border-w) solid var(--t-bevel-deep);
+  border-radius: var(--t-radius-sm);
+}
+
+:root[data-theme="cinematic"] .t-btn-alert,
+:root[data-theme="neon"] .t-btn-alert,
+:root[data-theme="noir"] .t-btn-alert,
+:root[data-theme="classic"] .t-btn-alert {
+  border: 1px solid var(--t-alert);
+}
+
+.t-btn-alert:hover:not(:disabled) {
+  background-color: var(--t-alert-hover);
+}
+
+.t-input {
+  background-color: var(--t-surface-inset);
+  color: var(--t-text);
+  border-top: var(--t-border-w) solid var(--t-bevel-dark);
+  border-left: var(--t-border-w) solid var(--t-bevel-dark);
+  border-right: var(--t-border-w) solid var(--t-bevel-light);
+  border-bottom: var(--t-border-w) solid var(--t-bevel-light);
+  border-radius: var(--t-radius-sm);
+}
+
+:root[data-theme="cinematic"] .t-input,
+:root[data-theme="neon"] .t-input,
+:root[data-theme="noir"] .t-input,
+:root[data-theme="classic"] .t-input {
+  border: 1px solid var(--t-border);
+}
+
+.t-input:focus {
+  outline: 2px solid var(--t-primary-bg);
+  outline-offset: -2px;
+}
+
+.t-case-board-canvas {
+  background-color: var(--t-case-board-bg);
+  background-image:
+    linear-gradient(to right, rgba(20, 18, 28, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 18, 28, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+:root[data-theme="noir"] .t-case-board-canvas {
+  background-image:
+    linear-gradient(to right, rgba(139, 120, 94, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(139, 120, 94, 0.14) 1px, transparent 1px);
+}
+
+:root[data-theme="noir"] .t-case-file {
+  box-shadow: inset 0 0 28px rgba(92, 74, 48, 0.14);
+}
+
+/* Retro 90s dialog-style notification header bar (shown in Retro 90s; hidden or sleek badge elsewhere) */
+.t-toast-dialog-bar {
+  display: none;
+}
+
+:root[data-theme="retro90s"] .t-toast-dialog-bar,
+:root:not([data-theme]) .t-toast-dialog-bar {
+  display: flex;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t-btn,
+  .t-btn-primary,
+  .t-btn-alert,
+  .t-btn-accent {
+    transition: none;
+  }
+}
